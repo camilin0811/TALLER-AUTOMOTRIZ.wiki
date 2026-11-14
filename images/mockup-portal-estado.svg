@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 600" width="900" height="600" font-family="Segoe UI, Helvetica, Arial, sans-serif">
+  <rect width="900" height="600" fill="#ffffff"/>
+  <rect x="1" y="1" width="898" height="598" fill="none" stroke="#c8ccd0" stroke-width="2"/>
+
+  <!-- barra superior -->
+  <rect x="1" y="1" width="898" height="56" fill="#f4f6f8" stroke="#c8ccd0" stroke-width="2"/>
+  <circle cx="34" cy="29" r="11" fill="none" stroke="#5b6670" stroke-width="2"/>
+  <text x="56" y="34" font-size="15" font-weight="600" fill="#2b3137">Taller Automotriz · Portal del Cliente</text>
+  <text x="760" y="34" font-size="13" fill="#5b6670">Andrés M.</text>
+  <circle cx="860" cy="29" r="13" fill="#e3e7ea" stroke="#9aa3ab"/>
+
+  <!-- encabezado de la orden -->
+  <text x="34" y="100" font-size="20" font-weight="600" fill="#2b3137">Orden OT-0100</text>
+  <rect x="190" y="82" width="132" height="24" rx="12" fill="#e8f0e4" stroke="#7d9a6d"/>
+  <text x="206" y="99" font-size="12" font-weight="600" fill="#42603a">EN REPARACIÓN</text>
+  <text x="34" y="124" font-size="13" fill="#5b6670">Mazda 3 · Placa ABC123 · Ingreso 14/11/2026 · Entrega estimada 16/11/2026</text>
+
+  <line x1="34" y1="142" x2="866" y2="142" stroke="#e0e4e8" stroke-width="1"/>
+
+  <!-- linea de tiempo -->
+  <text x="34" y="175" font-size="14" font-weight="600" fill="#2b3137">Avance</text>
+  <line x1="60" y1="225" x2="760" y2="225" stroke="#d4d9dd" stroke-width="3"/>
+  <line x1="60" y1="225" x2="410" y2="225" stroke="#6b8e5e" stroke-width="3"/>
+
+  <circle cx="60" cy="225" r="10" fill="#6b8e5e"/>
+  <text x="34" y="256" font-size="11" fill="#2b3137">Recibida</text>
+  <text x="34" y="271" font-size="10" fill="#8a9299">14 nov 08:12</text>
+
+  <circle cx="235" cy="225" r="10" fill="#6b8e5e"/>
+  <text x="203" y="256" font-size="11" fill="#2b3137">Diagnóstico</text>
+  <text x="207" y="271" font-size="10" fill="#8a9299">14 nov 09:40</text>
+
+  <circle cx="410" cy="225" r="12" fill="#ffffff" stroke="#6b8e5e" stroke-width="4"/>
+  <text x="372" y="256" font-size="11" font-weight="600" fill="#2b3137">En reparación</text>
+  <text x="382" y="271" font-size="10" fill="#8a9299">14 nov 14:05</text>
+
+  <circle cx="585" cy="225" r="10" fill="#ffffff" stroke="#c2c8cd" stroke-width="3"/>
+  <text x="561" y="256" font-size="11" fill="#9aa3ab">Facturada</text>
+
+  <circle cx="760" cy="225" r="10" fill="#ffffff" stroke="#c2c8cd" stroke-width="3"/>
+  <text x="737" y="256" font-size="11" fill="#9aa3ab">Entregada</text>
+
+  <!-- detalle -->
+  <text x="34" y="330" font-size="14" font-weight="600" fill="#2b3137">Trabajos aprobados</text>
+  <rect x="34" y="344" width="520" height="34" fill="#f8f9fa" stroke="#e0e4e8"/>
+  <text x="48" y="366" font-size="12" fill="#5b6670">Cambio de pastillas de freno delanteras</text>
+  <text x="470" y="366" font-size="12" fill="#2b3137">$ 120.000</text>
+  <rect x="34" y="378" width="520" height="34" fill="#ffffff" stroke="#e0e4e8"/>
+  <text x="48" y="400" font-size="12" fill="#5b6670">Pastillas PAST-001 · 2 unidades</text>
+  <text x="470" y="400" font-size="12" fill="#2b3137">$ 180.000</text>
+  <rect x="34" y="412" width="520" height="36" fill="#f4f6f8" stroke="#d4d9dd"/>
+  <text x="48" y="436" font-size="13" font-weight="600" fill="#2b3137">Total aprobado</text>
+  <text x="458" y="436" font-size="13" font-weight="600" fill="#2b3137">$ 300.000</text>
+
+  <!-- panel lateral -->
+  <rect x="590" y="330" width="276" height="118" fill="#fbfbfc" stroke="#e0e4e8"/>
+  <text x="608" y="356" font-size="13" font-weight="600" fill="#2b3137">Su mecánico</text>
+  <circle cx="626" cy="388" r="16" fill="#e3e7ea" stroke="#9aa3ab"/>
+  <text x="654" y="385" font-size="12" fill="#2b3137">Luis Rojas</text>
+  <text x="654" y="402" font-size="11" fill="#8a9299">Especialidad: frenos</text>
+  <text x="608" y="432" font-size="11" fill="#5b6670">Última actualización: hace 20 min</text>
+
+  <!-- acciones -->
+  <rect x="34" y="490" width="190" height="40" rx="4" fill="#3d4f5c"/>
+  <text x="68" y="515" font-size="13" font-weight="600" fill="#ffffff">Ver cotización</text>
+  <rect x="238" y="490" width="190" height="40" rx="4" fill="#ffffff" stroke="#9aa3ab"/>
+  <text x="272" y="515" font-size="13" fill="#3d4f5c">Descargar factura</text>
+  <text x="34" y="556" font-size="11" fill="#9aa3ab">La factura estará disponible cuando la orden pase a FACTURADA.</text>
+</svg>
