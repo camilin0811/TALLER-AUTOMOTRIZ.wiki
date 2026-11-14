@@ -17,11 +17,30 @@
 | E6 · Seguimiento y fidelización | 3 | 13 |
 | **Total** | **20** | **103** |
 
+## Seguimiento en issues
+
+Cada historia tiene su issue con el mockup, los criterios de aceptación y la definición de terminado.
+
+| Historia | Issue | Historia | Issue |
+|---|---|---|---|
+| HU-01 | [#1](https://github.com/camilin0811/TALLER-AUTOMOTRIZ/issues/1) | HU-11 | [#11](https://github.com/camilin0811/TALLER-AUTOMOTRIZ/issues/11) |
+| HU-02 | [#2](https://github.com/camilin0811/TALLER-AUTOMOTRIZ/issues/2) | HU-12 | [#12](https://github.com/camilin0811/TALLER-AUTOMOTRIZ/issues/12) |
+| HU-03 | [#3](https://github.com/camilin0811/TALLER-AUTOMOTRIZ/issues/3) | HU-13 | [#13](https://github.com/camilin0811/TALLER-AUTOMOTRIZ/issues/13) |
+| HU-04 | [#4](https://github.com/camilin0811/TALLER-AUTOMOTRIZ/issues/4) | HU-14 | [#14](https://github.com/camilin0811/TALLER-AUTOMOTRIZ/issues/14) |
+| HU-05 | [#5](https://github.com/camilin0811/TALLER-AUTOMOTRIZ/issues/5) | HU-15 | [#15](https://github.com/camilin0811/TALLER-AUTOMOTRIZ/issues/15) |
+| HU-06 | [#6](https://github.com/camilin0811/TALLER-AUTOMOTRIZ/issues/6) | HU-16 | [#16](https://github.com/camilin0811/TALLER-AUTOMOTRIZ/issues/16) |
+| HU-07 | [#7](https://github.com/camilin0811/TALLER-AUTOMOTRIZ/issues/7) | HU-17 | [#17](https://github.com/camilin0811/TALLER-AUTOMOTRIZ/issues/17) |
+| HU-08 | [#8](https://github.com/camilin0811/TALLER-AUTOMOTRIZ/issues/8) | HU-18 | [#18](https://github.com/camilin0811/TALLER-AUTOMOTRIZ/issues/18) |
+| HU-09 | [#9](https://github.com/camilin0811/TALLER-AUTOMOTRIZ/issues/9) | HU-19 | [#19](https://github.com/camilin0811/TALLER-AUTOMOTRIZ/issues/19) |
+| HU-10 | [#10](https://github.com/camilin0811/TALLER-AUTOMOTRIZ/issues/10) | HU-20 | [#20](https://github.com/camilin0811/TALLER-AUTOMOTRIZ/issues/20) |
+
 ---
 
 ## E1 · Agenda y recepción
 
 ### HU-01 · Solicitar una cita
+
+[`#1` Seguimiento en issues](https://github.com/camilin0811/TALLER-AUTOMOTRIZ/issues/1)
 
 > Como **cliente** quiero solicitar una cita indicando mi vehículo y el motivo, para no tener que llamar al taller ni presentarme sin cupo.
 
@@ -50,6 +69,8 @@ Escenario: Cliente nuevo
 
 ### HU-02 · Registrar vehículo distinguiendo automóvil de motocicleta
 
+[`#2` Seguimiento en issues](https://github.com/camilin0811/TALLER-AUTOMOTRIZ/issues/2)
+
 > Como **cliente** quiero registrar mi vehículo indicando si es automóvil o motocicleta, para que el taller sepa qué servicios aplican.
 
 **Prioridad:** Must · **Puntos:** 3
@@ -74,6 +95,8 @@ Escenario: Placa duplicada
 
 ### HU-03 · Crear la orden de trabajo al recibir el vehículo
 
+[`#3` Seguimiento en issues](https://github.com/camilin0811/TALLER-AUTOMOTRIZ/issues/3)
+
 > Como **recepcionista** quiero convertir una cita en orden de trabajo al recibir el vehículo, para empezar a registrar el proceso.
 
 **Prioridad:** Must · **Puntos:** 5
@@ -95,6 +118,8 @@ Escenario: Kilometraje inferior al registrado
 
 ### HU-04 · Atender a un cliente sin cita
 
+[`#4` Seguimiento en issues](https://github.com/camilin0811/TALLER-AUTOMOTRIZ/issues/4)
+
 > Como **recepcionista** quiero crear una orden sin cita previa, para atender a quien llega directamente.
 
 **Prioridad:** Should · **Puntos:** 3
@@ -111,6 +136,8 @@ Escenario: Ingreso sin cita
 ## E2 · Diagnóstico y cotización
 
 ### HU-05 · Ejecutar diagnóstico con el escáner OBD-II
+
+[`#5` Seguimiento en issues](https://github.com/camilin0811/TALLER-AUTOMOTRIZ/issues/5)
 
 > Como **mecánico** quiero conectar el escáner y volcar los códigos de falla a la orden, para no transcribirlos a mano.
 
@@ -134,6 +161,8 @@ Escenario: Escáner no responde
 
 ### HU-06 · Emitir la cotización
 
+[`#6` Seguimiento en issues](https://github.com/camilin0811/TALLER-AUTOMOTRIZ/issues/6)
+
 > Como **recepcionista** quiero armar la cotización con servicios y repuestos, para enviarla al cliente antes de trabajar.
 
 **Prioridad:** Must · **Puntos:** 5
@@ -155,6 +184,8 @@ Escenario: Cotización sin ítems
 ```
 
 ### HU-07 · Aprobar la cotización por WhatsApp
+
+[`#7` Seguimiento en issues](https://github.com/camilin0811/TALLER-AUTOMOTRIZ/issues/7)
 
 > Como **cliente** quiero aprobar o rechazar la cotización respondiendo un mensaje de WhatsApp, para no tener que entrar a ningún sistema.
 
@@ -189,6 +220,8 @@ Escenario: Sin respuesta en 24 horas
 
 ### HU-08 · Aprobar la cotización desde el portal web
 
+[`#8` Seguimiento en issues](https://github.com/camilin0811/TALLER-AUTOMOTRIZ/issues/8)
+
 > Como **cliente** quiero aprobar la cotización desde el portal web, como alternativa a WhatsApp.
 
 **Prioridad:** Should · **Puntos:** 3
@@ -206,6 +239,8 @@ Escenario: Aprobación desde el portal
 ## E3 · Ejecución del trabajo
 
 ### HU-09 · Asignar un mecánico
+
+[`#9` Seguimiento en issues](https://github.com/camilin0811/TALLER-AUTOMOTRIZ/issues/9)
 
 > Como **recepcionista** quiero asignar la orden aprobada a un mecánico disponible, para que el trabajo comience.
 
@@ -228,6 +263,8 @@ Escenario: Orden no aprobada
 
 ### HU-10 · Registrar avance y repuestos consumidos
 
+[`#10` Seguimiento en issues](https://github.com/camilin0811/TALLER-AUTOMOTRIZ/issues/10)
+
 > Como **mecánico** quiero registrar el avance y los repuestos que uso, para que el inventario y el cliente estén al día.
 
 **Prioridad:** Must · **Puntos:** 8
@@ -249,6 +286,8 @@ Escenario: Stock insuficiente
 ```
 
 ### HU-11 · Cerrar la orden
+
+[`#11` Seguimiento en issues](https://github.com/camilin0811/TALLER-AUTOMOTRIZ/issues/11)
 
 > Como **mecánico** quiero marcar el trabajo como terminado, para que recepción facture y avise al cliente.
 
@@ -276,6 +315,8 @@ Escenario: Cierre con orden en espera de repuesto
 
 ### HU-12 · Reposición automática por stock mínimo
 
+[`#12` Seguimiento en issues](https://github.com/camilin0811/TALLER-AUTOMOTRIZ/issues/12)
+
 > Como **administrador** quiero que el sistema genere la orden de compra al llegar al stock mínimo, para no quedarme sin repuestos.
 
 **Prioridad:** Must · **Puntos:** 5
@@ -292,6 +333,8 @@ Escenario: Stock cae al mínimo
 
 ### HU-13 · Consultar inventario y movimientos
 
+[`#13` Seguimiento en issues](https://github.com/camilin0811/TALLER-AUTOMOTRIZ/issues/13)
+
 > Como **administrador** quiero ver el stock y la historia de movimientos de cada repuesto, para auditar diferencias.
 
 **Prioridad:** Should · **Puntos:** 3
@@ -305,6 +348,8 @@ Escenario: Historia de un repuesto
 ```
 
 ### HU-14 · Recibir una orden de compra
+
+[`#14` Seguimiento en issues](https://github.com/camilin0811/TALLER-AUTOMOTRIZ/issues/14)
 
 > Como **administrador** quiero registrar la llegada de repuestos, para que el stock se actualice.
 
@@ -329,6 +374,8 @@ Escenario: Recepción parcial
 ## E5 · Facturación y pago
 
 ### HU-15 · Emitir factura electrónica al cierre
+
+[`#15` Seguimiento en issues](https://github.com/camilin0811/TALLER-AUTOMOTRIZ/issues/15)
 
 > Como **recepcionista** quiero que la factura se emita y valide ante la DIAN al cerrar la orden, para entregar el vehículo con el documento legal listo.
 
@@ -359,6 +406,8 @@ Escenario: Proveedor no disponible
 
 ### HU-16 · Registrar el pago
 
+[`#16` Seguimiento en issues](https://github.com/camilin0811/TALLER-AUTOMOTRIZ/issues/16)
+
 > Como **recepcionista** quiero registrar el pago del cliente, para cerrar el ciclo.
 
 **Prioridad:** Must · **Puntos:** 5
@@ -377,6 +426,8 @@ Escenario: Pago que excede el saldo
 ```
 
 ### HU-17 · Entregar el vehículo
+
+[`#17` Seguimiento en issues](https://github.com/camilin0811/TALLER-AUTOMOTRIZ/issues/17)
 
 > Como **recepcionista** quiero registrar la entrega del vehículo, para cerrar la orden definitivamente.
 
@@ -397,6 +448,8 @@ Escenario: Entrega
 
 ### HU-18 · Consultar el estado del vehículo
 
+[`#18` Seguimiento en issues](https://github.com/camilin0811/TALLER-AUTOMOTRIZ/issues/18)
+
 > Como **cliente** quiero ver en qué va mi vehículo sin llamar al taller.
 
 **Prioridad:** Must · **Puntos:** 5
@@ -410,6 +463,8 @@ Escenario: Consulta del estado
 ```
 
 ### HU-19 · Recordatorio de mantenimiento preventivo
+
+[`#19` Seguimiento en issues](https://github.com/camilin0811/TALLER-AUTOMOTRIZ/issues/19)
 
 > Como **cliente** quiero recibir un aviso cuando toque el próximo mantenimiento, para no descuidar el vehículo.
 
@@ -431,6 +486,8 @@ Escenario: Envío del recordatorio
 ```
 
 ### HU-20 · Reportes operativos
+
+[`#20` Seguimiento en issues](https://github.com/camilin0811/TALLER-AUTOMOTRIZ/issues/20)
 
 > Como **administrador** quiero ver indicadores de operación e ingresos, para tomar decisiones.
 
