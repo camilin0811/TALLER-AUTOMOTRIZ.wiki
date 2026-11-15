@@ -14,6 +14,7 @@ Registro de decisiones (ADR). Cada entrada documenta **por qué** se eligió alg
 | [008](#adr-008--gateway-iot-entre-el-escáner-y-el-backend) | Gateway IoT entre el escáner y el backend | Aceptada |
 | [009](#adr-009--máquina-de-estados-explícita-en-la-orden) | Máquina de estados explícita en la orden | Aceptada |
 | [010](#adr-010--roles-de-empleado-como-subclases) | Roles de empleado como subclases | Aceptada con reservas |
+| [011](#adr-011--autenticación-con-jwt-y-permisos-en-el-dominio) | Autenticación con JWT y permisos en el dominio | Aceptada |
 
 ---
 
@@ -234,6 +235,33 @@ Registro de decisiones (ADR). Cada entrada documenta **por qué** se eligió alg
 - ❌ Cambiar de rol implica recrear la entidad.
 
 **Estado: aceptada con reservas.** Queda registrada como deuda de diseño. Si aparece el primer empleado con doble función, se migra a un modelo de roles asignables.
+
+---
+
+## ADR-011 · Autenticación con JWT y permisos en el dominio
+
+**Contexto.** La API estaba abierta: cualquiera con la URL podía crear órdenes o leer facturas. Además, el portal del cliente mostraba una orden con solo conocer la placa, y las placas se leen en la calle.
+
+**Decisión.** Autenticación con JWT sin estado y autorización por rol. La matriz de permisos vive en el **dominio**, en el enum `Rol`, no en la configuración de Spring. La consulta pública del cliente exige **placa y documento** del titular.
+
+**Alternativas descartadas.**
+
+| Alternativa | Por qué no |
+|---|---|
+| Sesión con cookie en el servidor | Obliga a guardar estado y a manejar CSRF; la API es sin estado por diseño |
+| Permisos declarados solo en `SecurityFilterChain` | No se podrían probar sin levantar el contexto de Spring, y la matriz de la wiki no tendría dónde comprobarse |
+| Proveedor externo de identidad (OAuth) | Infraestructura y costo desproporcionados para seis usuarios en un solo taller |
+| Dejar el portal abierto por placa | Es un hueco de privacidad: permite ver cuánto paga un tercero por su reparación |
+
+**Consecuencias.**
+
+- ✅ Los permisos se prueban como cualquier regla de negocio, sin red ni base de datos.
+- ✅ El codificador de claves y el emisor de tokens son puertos: cambiar BCrypt por Argon2 no toca ninguna regla.
+- ✅ Un usuario desactivado pierde todos sus permisos aunque acierte la clave.
+- ✅ El login responde igual si el usuario no existe o si la clave es incorrecta, para no revelar qué usuarios son válidos.
+- ❌ El secreto del token es obligatorio y de 32 caracteres mínimo; sin él la aplicación no arranca. Es deliberado: un secreto por defecto equivale a no tener firma.
+- ❌ El token se guarda en `localStorage` del navegador, lo que lo expone a XSS. Una cookie `httpOnly` sería más resistente pero exige manejo de cookies y CSRF en el backend. **Queda como deuda registrada.**
+- ❌ Revocar un token antes de que expire no es posible sin añadir una lista de revocación. Con ocho horas de vigencia se acepta.
 
 ---
 
