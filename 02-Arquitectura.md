@@ -138,3 +138,17 @@ El despliegue es deliberadamente simple: un solo artefacto ejecutable. Para 40 �
 ## Nota sobre las imágenes
 
 Los diagramas se modelaron en Visual Paradigm 17.3 y los archivos `.vpp` fuente son la versión autoritativa. Las imágenes llevan la marca de agua de la edición de evaluación de la herramienta.
+
+## Archivos fuente de los diagramas
+
+Los cinco proyectos de Visual Paradigm están en la carpeta `diagramas/` de la wiki. Para editarlos, descargue el archivo y ábralo con **Visual Paradigm 17.3 o posterior** (*Project → Open*).
+
+| # | Vista | Tipo de diagrama | Proyecto | Imagen |
+|---|---|---|---|---|
+| 1 | Vista de contexto | Diagrama de flujo de datos (Yourdon/DeMarco) | [`01-Vista-de-contexto.vpp`](https://raw.githubusercontent.com/wiki/camilin0811/TALLER-AUTOMOTRIZ/diagramas/01-Vista-de-contexto.vpp) | [imagen](images/01-Vista-de-contexto.png) |
+| 2 | Vista funcional | Diagrama de componentes | [`02-Vista-funcional.vpp`](https://raw.githubusercontent.com/wiki/camilin0811/TALLER-AUTOMOTRIZ/diagramas/02-Vista-funcional.vpp) | [imagen](images/02-Vista-funcional.png) |
+| 3 | Vista lógica | Diagrama de clases del dominio | [`03-Vista-logica.vpp`](https://raw.githubusercontent.com/wiki/camilin0811/TALLER-AUTOMOTRIZ/diagramas/03-Vista-logica.vpp) | [imagen](images/03-Vista-logica.png) |
+| 4 | Vista de desarrollo | Diagrama de clases por capas | [`04-Vista-de-desarrollo.vpp`](https://raw.githubusercontent.com/wiki/camilin0811/TALLER-AUTOMOTRIZ/diagramas/04-Vista-de-desarrollo.vpp) | [imagen](images/04-Vista-de-desarrollo.png) |
+| 5 | Vista de despliegue | Diagrama de despliegue | [`05-Vista-de-despliegue.vpp`](https://raw.githubusercontent.com/wiki/camilin0811/TALLER-AUTOMOTRIZ/diagramas/05-Vista-de-despliegue.vpp) | [imagen](images/05-Vista-de-despliegue.png) |
+
+> Si un diagrama cambia, se actualizan juntos el `.vpp` y su imagen: la imagen es una exportación del proyecto, no al revés.
