@@ -16,18 +16,19 @@ La arquitectura se documenta en cinco vistas. Cada una responde una pregunta dis
 
 ![Vista de contexto](images/01-Vista-de-contexto.png)
 
-El sistema aparece como un único proceso rodeado de ocho entidades externas. Lo relevante de esta vista son los **flujos bidireccionales**: el sistema no solo envía información, también la recibe.
+El sistema aparece como un único proceso rodeado de nueve entidades externas: los tres actores humanos, cinco sistemas externos y la base de datos. Cada flecha lleva **un solo dato**, así que una entidad que intercambia varios datos tiene varias flechas.
 
 | Entidad externa | Entra al sistema | Sale del sistema |
 |---|---|---|
-| Cliente | Solicitud de cita y datos del vehículo | Cotización, estado de la orden y factura |
-| Administrador / Recepcionista | Tarifas, inventario y agenda | Reportes operativos y financieros |
-| Mecánico / Técnico | Avance de reparación y repuestos usados | Órdenes de trabajo asignadas |
-| Proveedor de repuestos | Confirmación y factura de compra | Pedido de repuestos |
+| Cliente | Solicitud de cita · Datos del vehículo | Cotización · Estado de la orden · Factura |
+| Administrador / Recepcionista | Tarifas · Inventario · Agenda | Reportes operativos · Reportes financieros |
+| Mecánico / Técnico | Avance de reparación · Repuestos usados | Órdenes de trabajo asignadas |
+| Proveedor de repuestos | Confirmación de compra · Factura de compra | Pedido de repuestos |
 | Pasarela de pagos | Confirmación de pago | Solicitud de cobro |
-| Proveedor DIAN | CUFE y acuse de validación | Factura electrónica para validación |
-| Proveedor de mensajería | **Aprobación del cliente (webhook)** | Cotización y notificaciones al cliente |
-| Escáner OBD-II | Códigos de falla y lecturas | Orden de escaneo |
+| Proveedor DIAN | CUFE · Acuse de validación | Factura electrónica para validación |
+| Proveedor de mensajería | **Aprobación del cliente (webhook)** | Cotización · Notificaciones al cliente |
+| Equipos de diagnóstico (OBD-II) | Códigos de falla · Lecturas | Orden de escaneo |
+| Base de datos MongoDB Atlas | Documentos consultados | Documentos a persistir |
 
 > El flujo entrante desde el proveedor de mensajería es el que obliga a exponer un endpoint público. Sin él, el taller volvería a depender de llamadas telefónicas para cerrar la aprobación.
 
@@ -37,32 +38,25 @@ El sistema aparece como un único proceso rodeado de ocho entidades externas. Lo
 
 ![Vista funcional](images/02-Vista-funcional.png)
 
-Trece componentes organizados en tres franjas.
+Componentes conectados por interfaces: cada componente **ofrece** interfaces (bola) y quien las necesita se conecta con una dependencia `«use»`. Cada `«use»` corresponde a una dependencia real del código, la que cada clase recibe por constructor.
 
-**Clientes.** `Portal Web Cliente`, `App Móvil Técnico` y `Panel Administrativo` consumen el sistema a través de un único punto de entrada.
+**Entrada.** El `Cliente web (frontend React / Postman)` usa la interfaz `API REST /api/v1/**` que ofrece el componente `API REST (api.controlador)`.
 
-**Entrada.** `API Gateway / Autenticación` concentra el acceso. Expone un puerto de servicio para los tres clientes y un puerto de administración con la interfaz `monitorear operación`, que el administrador consume directamente.
+**Negocio.** La API usa las interfaces de nueve componentes:
 
-**Negocio.** Cinco componentes, cada uno publicando una interfaz:
-
-| Componente | Interfaz ofrecida |
+| Componente | Interfaces ofrecidas |
 |---|---|
-| Gestión de Citas | `agendar cita` |
-| Gestión de Órdenes de Trabajo | `gestionar orden` |
-| Inventario de Repuestos | `consultar repuesto` |
-| Diagnóstico Automatizado | `ejecutar diagnóstico` |
-| Facturación y Pagos | `emitir factura` |
+| Autenticación | `AutenticacionService`, `DirectorioUsuarios` |
+| Clientes y Vehículos | `ClienteService`, `VehiculoService` |
+| Gestión de Citas | `CitaService` |
+| Gestión de Órdenes de Trabajo | `OrdenTrabajoService` |
+| Diagnóstico | `DiagnosticoService` |
+| Inventario y Compras | `InventarioService` |
+| Facturación y Pagos | `FacturacionService` |
+| Personal (mecánicos) | `PersonalService` |
+| Motor de Eventos y Automatización (M1 a M4) | `PublicadorEventos` |
 
-**Integración y automatización.** Cuatro componentes en la franja inferior:
-
-| Componente | Interfaz ofrecida |
-|---|---|
-| Notificaciones (Email / SMS / WhatsApp) | `notificar cliente` |
-| Motor de Eventos y Automatización | `publicar evento` |
-| Integración Escáner OBD-II / IoT | `leer escáner` |
-| Facturación Electrónica DIAN | `validar factura` |
-
-El acoplamiento entre la franja de negocio y la de integración ocurre **solo a través del Motor de Eventos**. Ningún componente de negocio conoce al notificador ni al cliente DIAN.
+**Salida.** `Persistencia MongoDB` ofrece los doce repositorios y `GeneradorConsecutivos`, y usa el `MongoDB Driver` de MongoDB Atlas. Las integraciones ofrecen `NotificadorCliente` (WhatsApp), `FacturacionElectronica` (DIAN), `EscanerDiagnostico` (OBD-II) y `PasarelaPagos`; `Seguridad JWT` ofrece `EmisorTokens` y `CodificadorClaves`.
 
 ---
 
@@ -70,16 +64,14 @@ El acoplamiento entre la franja de negocio y la de integración ocurre **solo a 
 
 ![Vista lógica](images/03-Vista-logica.png)
 
-Veinte clases de dominio, sin una sola referencia a tecnología. El detalle de atributos, invariantes y reglas está en [Modelo de Dominio](03-Modelo-de-Dominio).
+Las 42 clases y enumeraciones del paquete `dominio.modelo`, con sus atributos y métodos tal como están en el código y sin una sola referencia a tecnología. El detalle de invariantes y reglas está en [Modelo de Dominio](03-Modelo-de-Dominio).
 
 Dos jerarquías de herencia sostienen el modelo:
 
 - `Persona` → `Cliente` y `Empleado`, y `Empleado` → `Mecanico` y `Recepcionista`
 - `Vehiculo` → `Automovil` y `Motocicleta`
 
-La segunda es la que permite atender las dos líneas de negocio con un solo modelo: lo común (placa, marca, kilometraje, cilindrada) vive en `Vehiculo`, y cada subtipo añade lo suyo.
-
-`OrdenTrabajo` es el agregado central: concentra once relaciones y es la única entidad que cambia de estado.
+`OrdenTrabajo` es el agregado central: tiene la cotización, los diagnósticos, las líneas de servicio y de repuesto, el historial de estados y las anotaciones, y es la única entidad que cambia de estado (`EstadoOrden`). Las asociaciones llevan nombre de rol y multiplicidad; las dependencias punteadas apuntan a las enumeraciones que usa cada clase.
 
 ---
 
@@ -87,25 +79,21 @@ La segunda es la que permite atender las dos líneas de negocio con un solo mode
 
 ![Vista de desarrollo](images/04-Vista-de-desarrollo.png)
 
-Veintinueve clases de implementación. La organización sigue **arquitectura hexagonal**, aunque el diagrama se presenta plano para respetar la notación pedida.
+Las 174 clases e interfaces del backend, organizadas en **arquitectura hexagonal por capas**, una franja por paquete:
 
-```
-Controllers  →  Services  →  Puertos «interface»  ←  Adaptadores
-(HTTP)          (casos de     (contratos del          (MongoDB,
-                 uso)          dominio)                integraciones)
-```
-
-La regla que gobierna todo: **las flechas de dependencia nunca salen del dominio hacia afuera**. `CitaService` depende de `CitaRepository`, que es una interfaz; `CitaRepositoryMongo` la implementa. Cambiar de base de datos no toca ningún servicio.
-
-| Grupo | Clases |
+| Capa | Paquete |
 |---|---|
-| Arranque | `TallerApplication` |
-| Controladores | `AuthController`, `CitaController`, `OrdenTrabajoController`, `FacturaController` |
-| Servicios | `AuthService`, `CitaService`, `OrdenTrabajoService`, `FacturacionService`, `DiagnosticoService`, `InventarioService` |
-| Puertos | `CitaRepository`, `OrdenTrabajoRepository`, `FacturaRepository`, `RepuestoRepository` |
-| Adaptadores de persistencia | `CitaRepositoryMongo`, `OrdenTrabajoRepositoryMongo`, `FacturaRepositoryMongo`, `RepuestoRepositoryMongo` |
-| Adaptadores de integración | `WhatsAppGateway`, `DianFacturacionClient`, `PasarelaPagoClient`, `ObdScannerAdapter` |
-| Automatización | `PublicadorEventos`, `ManejadorEventos` (abstracta) y sus cuatro subclases |
+| Adaptadores de entrada REST | `api.controlador`, `api.mapeador`, `api` |
+| Servicios de aplicación | `aplicacion.servicio` |
+| Manejadores de eventos | `aplicacion.manejador` |
+| Puertos de salida | `dominio.puerto` |
+| Adaptadores de salida MongoDB | `infraestructura.persistencia` (adaptadores, repositorios de Spring Data y documentos) |
+| Adaptadores de salida de integración | `infraestructura.integracion` |
+| Seguridad | `infraestructura.seguridad` |
+| Configuración y arranque | `infraestructura.configuracion`, `TallerApplication` |
+| Dominio | `dominio.modelo`, `dominio.evento`, `dominio.excepcion` (solo nombres) |
+
+La regla que gobierna todo: **las flechas de dependencia nunca salen del dominio hacia afuera**. Los servicios dependen de los puertos (`«use»`), y los adaptadores los implementan (realización). Cambiar de base de datos no toca ningún servicio.
 
 ---
 
@@ -115,23 +103,21 @@ La regla que gobierna todo: **las flechas de dependencia nunca salen del dominio
 
 | Nodo | Estereotipo | Qué aloja |
 |---|---|---|
-| PC / Smartphone Cliente | «device» | Navegador web con el portal |
-| Tablet del Técnico | «device» | Android con `AppTecnico.apk` |
-| Servidor de Aplicaciones (Linux) | «device» | JVM con `taller-backend.jar` |
-| MongoDB Atlas | servicio administrado | Motor MongoDB con las colecciones |
-| Servicios Externos (Nube) | «device» | APIs de pagos, mensajería y DIAN |
-| Gateway IoT del Taller | «device» | `obd-agent` en Python |
-| Escáner OBD-II | «device» | Firmware ELM327 |
+| PC / smartphone del usuario | «device» | Navegador web con el frontend React (SPA) |
+| Vercel | «device» | `dist/` del frontend (CDN) |
+| PC del equipo de desarrollo | «device» | Postman con la colección de la API |
+| Render (plan free, Oregon) | «device» | Contenedor Docker → JVM Java 21 → `app.jar`, `application.yml` y `/actuator/health` |
+| MongoDB Atlas (AWS us-east-1) | «device» | Clúster MongoDB con la base `taller` (14 colecciones) |
+| Servicios externos | «device» | Mensajería WhatsApp, facturación DIAN, pasarela de pagos y gateway del escáner OBD-II |
 
 | Conexión | Protocolo |
 |---|---|
-| Clientes → Servidor de aplicaciones | HTTPS 443 |
-| Servidor → MongoDB Atlas | MongoDB sobre TLS, 27017 |
-| Servidor ↔ Servicios externos | HTTPS 443 (salida y webhook entrante) |
-| Gateway IoT → Servidor | MQTT 8883 |
-| Gateway IoT ↔ Escáner | Bluetooth |
+| Navegador → Vercel | HTTPS 443 (descarga de la SPA) |
+| Navegador y Postman → backend | HTTPS/REST (JSON) 443, `/api/v1/**` |
+| Backend → MongoDB Atlas | MongoDB Wire sobre TLS, 27017 (`MONGODB_URI`) |
+| Backend ↔ servicios externos | HTTPS de salida y webhook entrante `/api/v1/webhooks/whatsapp` |
 
-El despliegue es deliberadamente simple: un solo artefacto ejecutable. Para 40 órdenes diarias, introducir contenedores, proxys inversos o balanceadores sería infraestructura sin justificación. Ver [ADR-005](09-Decisiones-de-Arquitectura#adr-005--despliegue-de-un-solo-artefacto).
+Las notas del diagrama resumen la configuración real: `render.yaml`, `application.yml` y `vercel.json`. Sigue siendo un solo artefacto ejecutable del backend. Ver [ADR-005](09-Decisiones-de-Arquitectura#adr-005--despliegue-de-un-solo-artefacto).
 
 ---
 
